@@ -5,11 +5,11 @@
 **Stake Transaction (StakeTx)** is a regular Graft transaction with the following modification:
 
 1. The receiver of the transaction is a sender.
-1. Amount of transaction must correspond to some supernode tier.
+1. Amount of transaction must correspond to a supernode tier.
 1. tx_extra must contain the temporary public identifier key.
 1. The signed transaction must sign with the temporary private identifier key (which corresponding to temporary public identifier key.)
 
-> **Lock Validation** We need to investigate the locking transaction mechanism in Loki (or/and other cryptocurrencies) to decide way for unlocking key images. If I'm right, Loki adds expired information inside the transaction, but I'm not sure we really need it.
+> **Lock Validation** Further investigation on the locking transaction mechanism is required, including studying other projects that have dealt with this issue. (adding expiration information inside the transaction might be needed)
 
 ## Registration and Announcement of Stake Supernode
 
