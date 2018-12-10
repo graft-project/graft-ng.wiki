@@ -9,7 +9,7 @@
 1. tx_extra must contain the temporary public identifier key.
 1. The signed transaction must sign with the temporary private identifier key (which corresponding to temporary public identifier key.)
 
-> **Lock Validation** Further investigation on the locking transaction mechanism is required, including studying other projects that have dealt with this issue. (adding expiration information inside the transaction might be needed)
+> **Lock Validation** Further investigation on the locking transaction mechanism is needed, including studying other projects that have dealt with this issue. (adding expiration information inside the transaction might be needed)
 
 ## Registration and Announcement of Stake Supernode
 
