@@ -1,2 +1,2 @@
-* [[RFC] Stake Announces based on Locked Transactions](https://github.com/graft-project/graft-ng/wiki/%5BRFC%5D-Stake-Announces-based-on-Locked-Transactions)
+* [[RFC-001-GSD]-General-Supernode-Design](https://github.com/graft-project/graft-ng/wiki/%5BRFC-001-GSD%5D-General-Supernode-Design)
 * [[Design] Authorization Sample Selection Algorithm](https://github.com/graft-project/graft-ng/wiki/%5BDesign%5D-Authorization-Sample-Selection-Algorithm)
