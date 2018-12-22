@@ -44,6 +44,8 @@ Stake Locking Period (SLP) determines the number of blocks when a stake transact
 
 Since SVP creates a downtime period between unlocking previous and validation of a new stake transaction, for every supernode with the previous stake transaction unlocked, we introduce Trusted Re-staking Period (TRP). TRP determines the number of blocks during which supernode is allowed to participate in RTA validation even if it has no locked stake. This also gives supernode owners some time to submit a new stake transaction for their supernode. If during TRP supernode owner doesn't renew its stake transaction, the supernode will be removed from active supernode list and will not be able to participate in RTA validation.
 
+[[images/graft-periods.jpg|Stack Periods]]
+
 # Supernode Status Announcement
 During its lifespan, each supernode must communicate its status other supernodes over the P2P network. Being selected to participate in an authorization sample, communication with other members of the sample adds on. Although Gossip protocol has no guaranty over timed message delivery and has less than perfect scalability, with some optimization the mechanism serves well broadcasting the status. For the second case, we want to have a better-optimized mechanism, while still benefit from reusing the original P2P network.
 
