@@ -1,8 +1,9 @@
 # Graft Supernode Wiki
 
 * **[GRAFT RFCs, Proposals Design, Papers](https://github.com/graft-project/graft-ng/wiki/GRAFT-RFCs,-Proposals-Design,-Papers)**
+    * [[RFC-001-GSD]-General-Supernode-Design](https://github.com/graft-project/graft-ng/wiki/%5BRFC-001-GSD%5D-General-Supernode-Design)
     * [[Design] Authorization Sample Selection Algorithm](https://github.com/graft-project/graft-ng/wiki/%5BDesign%5D-Authorization-Sample-Selection-Algorithm)
 
 ***
 
-[[RFC][Deprecated] Stake Announces based on Locked Transactions](https://github.com/graft-project/graft-ng/wiki/%5BRFC%5D-Stake-Announces-based-on-Locked-Transactions)
+[[RFC][Deprecated] Stake Announces based on Locked Transactions](https://github.com/graft-project/graft-ng/wiki/%5BRFC%5D%5BDeprecated%5D-Stake-Announces-based-on-Locked-Transactions)
