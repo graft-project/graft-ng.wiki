@@ -3,6 +3,7 @@ Each supernode can work in one of the modes:
 * Proxy
 * Authorization
 * Full
+
 To operate in any of the above modes, the supernode needs to communicate to a graftnode.
 ### Proxy Supernode
 In the Proxy mode, the supernode is open to serve clients' requests, charging the clients an optional fee for this activity. Public Proxy supernode should have a public IP address, available to the clients. Proxy supernode does not need to prove its stake to the network, neither it participates in an authorization sample. It may, however, participate in RTA transaction validation if chosen to be a PoS proxy.
