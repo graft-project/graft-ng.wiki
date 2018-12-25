@@ -13,11 +13,11 @@
 >
 > **RASSize** - Random Auth Sample Size: number of supernodes selected from Blockchain-based List randomly, `RASSize = ASSize - CASSize`.
 
-Active Supernode Lists are defined on several levels:
-* Full Blockchain-based List is hosted by a graftnode, and includes all supernodes with valid stake.
-* Blockchain-based List is hosted by a graftnode, and consists of supernodes with valid stake. This list is completely consistent over the network and can be verified by any graftnode or supernode. To validate an RTA transaction, we select a fixed number of supernodes from Blockchain-based List (this number must be large enough since it will be decreased on the next levels.)
-* Supernode-based List is hosted by a supernode, and consists of the supernodes from Blockchain-based List, known to send announces. On this level, the list isn't completely consistent over the network but our chance that selected supernodes are online at that moment of time is high. For the next step of RTA validation, we select a fixed number of supernodes from Supernode-based List to participate in the auth sample. 
-* Auth Sample List is the list of supernodes, selected for RTA transaction validation. The current number of supernode in the auth sample is 8.
+Active supernode lists are defined on several levels:
+* **Full Blockchain-based List** is hosted by a graftnode, and includes all supernodes with valid stake.
+* **Blockchain-based** List is hosted by a graftnode, and consists of supernodes with valid stake. This list is completely consistent over the network and can be verified by any graftnode or supernode. To validate an RTA transaction, we select a fixed number of supernodes from Blockchain-based List (this number must be large enough since it will be decreased on the next levels.)
+* **Supernode-based List** is hosted by a supernode, and consists of the supernodes from Blockchain-based List, known to send announces. On this level, the list isn't completely consistent over the network but our chance that selected supernodes are online at that moment of time is high. For the next step of RTA validation, we select a fixed number of supernodes from Supernode-based List to participate in the auth sample.
+* **Auth Sample List** is the list of supernodes, selected for RTA transaction validation. The current number of supernode in the auth sample is 8.
 * Supernode keeps track of other supernodes in the network, using **Announcement List**.
 
 An update of Supernode List is triggered by two events: receiving a new block from graftnode and receiving announce from some supernode.
