@@ -26,7 +26,7 @@ A supernode generates temporal Supernode Identification Keypair (SIK), which use
 > TRP - Trusted Re-staking Period: The number of blocks during which supernode is allowed to participate in RTA validation even if its stake transaction already unlocked.
 
 # New Supernode Registration
-To register a supernode, an owner needs to run the supernode, providing the public wallet address as a configuration parameter. Not storing any wallet related private information on supernode is a more secure approach, but it doesn't allow automatic re-staking. For more details about the renewal of stake see "Supernode Re-staking Process" section.
+To register a supernode, an owner needs to run the supernode, providing the public wallet address as a configuration parameter. Not storing any wallet related private information on supernode is a more secure approach, but it doesn't allow automatic re-staking. For more details about the renewal of stake see "[Supernode Re-staking Process](https://github.com/graft-project/graft-ng/wiki/%5BRFC-001-GSD%5D-General-Supernode-Design#supernode-re-staking-process)" section.
 
 To configure the supernode in authorization mode, the owner must generate a stake transaction and submit it to the blockchain. Stake transaction must include the following data:
 
@@ -70,7 +70,7 @@ Graftnode uses announce messages to construct communication channels over the P2
 
 Whenever two supernodes need to communicate, the sender issues a message, setting recipient's public identification key, while its local graftnode sets the hop index to the highest for given recipient. Upon receiving the message, and after checking the recipient is not local supernode, a graftnode looks up top 3 neighbour peers that have recipient's key. Then it decreases the hop index in the message by 1 and forwards the message to the selected peers. In case the hop index becomes 0, the message is dropped.
 
-This mechanism allows us to maximize chances for a message to be delivered while minimizing delivery time and traffic overhead.
+This mechanism allows us to maximize chances for a message to be delivered while minimizing delivery time and traffic overhead.
 
 # Secure Supernode Communication
 To protect user data and prevent it from being read by recipients other than expected during RTA, RTA validation participants may use encrypted messages. To send such message, supernode or client needs to know the public identification keys of all receivers of this message.
@@ -81,7 +81,7 @@ To encrypt a message to the single recipient, supernode
 * Using public identification key of receiver's supernode asymmetrically encrypts the message.
 
 ## Multiple Recipients Message Encryption
-* To encrypt a message to the multiple recipients, supernode
+To encrypt a message to the multiple recipients, supernode
 * Forms message and convert it in the byte array.
 * Generates a symmetric encryption key called message key.
 * Encrypts message using a message key.
