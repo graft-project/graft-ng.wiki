@@ -34,7 +34,7 @@ To form a Blockchain-based List from Full Blockchain-based List for the current 
 2. Sorts previous Blockchain-based List by age of stake and randomly selects PBLSize supernodes from it.
 3. Sorts Full Blockchain-based List by age of stake and randomly selects RBLSize supernodes from it.
 
-#Selecting Auth Sample List
+# Selecting Auth Sample List
 
 To form an Auth Sample list, supernode performs the following operations:
 
@@ -46,7 +46,7 @@ To form an Auth Sample list, supernode performs the following operations:
     4. Retrieving payment id (hexadecimal encoded), splitting it into byte.
     5. Using these one-byte numbers as indexes to select RASSize supernode from extended supernode list. If selected supernode is inactive or has already been selected, supernode increases the index by one and check next supernode in the list until it found active and unselected supernode. Then it moves to the next one-byte number and searches for next supernode.
 
-    Supernode continues this process until it selects the number of supernodes required. (Note: For boost::uuid maximal number of supernode which can be selected using this algorithm is 16. Changing payment id, currently based on uuid, to the one, based on PoS Proxy supernode one-time identification key or even use this key as payment id, allows us to overcome that limitation, and make the index selection deterministic.)
+    Supernode continues this process until it selects the number of supernodes required.
 3. The created list of supernodes gets as auth sample supernode list and used for RTA transaction validation.
 
 This algorithm has the following advantages:
@@ -54,5 +54,4 @@ This algorithm has the following advantages:
 1. Consistency, since it based on consistent Blockchain-based List
 2. Auth Sample is unique for each payment since it depends from payment id.
 3. Can be potentially restored on any graft node or supernode with the probability of supernode activity.
-4. Can be extended using metrics of supernode stability. For this can be changed algorithm for extending the supernode list.
-5. Auth Sample always has regular participants which always present in the sequential RTA validations.
+4. There is a good chance two sequential sets of Auth Sample participants overlap, and hence, RTA validation becomes even more consistent.
