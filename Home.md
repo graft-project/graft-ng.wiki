@@ -1,8 +1,9 @@
 # Graft Supernode Wiki
 
 * **[GRAFT RFCs, Proposals Design, Papers](https://github.com/graft-project/graft-ng/wiki/GRAFT-RFCs,-Proposals-Design,-Papers)**
-    * [[RFC-002-SLS]-Supernode-List-Selection](https://github.com/graft-project/graft-ng/wiki/%5BRFC-002-SLS%5D-Supernode-List-Selection)
     * [[RFC-001-GSD]-General-Supernode-Design](https://github.com/graft-project/graft-ng/wiki/%5BRFC-001-GSD%5D-General-Supernode-Design)
+    * [[RFC-002-SLS]-Supernode-List-Selection](https://github.com/graft-project/graft-ng/wiki/%5BRFC-002-SLS%5D-Supernode-List-Selection)
+
     * [[Design] Authorization Sample Selection Algorithm](https://github.com/graft-project/graft-ng/wiki/%5BDesign%5D-Authorization-Sample-Selection-Algorithm)
 
 ***
