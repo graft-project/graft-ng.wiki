@@ -31,7 +31,7 @@ To register a supernode, an owner needs to run the supernode, providing the pub
 To configure the supernode in authorization mode, the owner must generate a stake transaction and submit it to the blockchain. Stake transaction must include the following data:
 
 * the receiver of this transaction must be supernode's public wallet address;
-* the amount must be equal to or higher than some supernode tier;
+* the amount must be equal to or higher than a particular supernode tier;
 * unlock_time must be set to the number of blocks it takes stake transaction to be unlocked;
 * tx_extra must contain transaction private key, which will be used to validate the amount sent;
 * tx_extra must contain supernode public wallet address;
@@ -41,7 +41,7 @@ To configure the supernode in authorization mode, the owner must generate a stak
 Since stake transaction is locked only for a fixed period of time, supernode owner needs to submit new stake transaction periodically. The owner must retrieve from the supernode a new identification key and submit new stake transaction with the required data. During stake transaction renewal, supernode owner can change supernode public address (in this case, the supernode needs to be updated), supernode tier (can be changed using another stake transaction amount) and stake locking period (currently we plan to support only a fixed locking period, in future our plan is to add an option to specify a locking range and allow dynamic locking period inside this range.)
 
 # Stake Locking Period (SLP) and Trusted Re-staking Period (TRP)
-Stake Locking Period (SLP) determines the number of blocks when a stake transaction is locked. SLP starts at the block that contains the stake transaction. So, if the stake transaction is included in the block H, and SLP is T blocks, then stake transaction will be unlocked at block H + T. Since the blockchain must guarantee the locking of stake transactions, we consider the stake becomes active only after a number of blocks. We call this number Stake Validation Period (SVP). SVP increases the chances the stake transaction to be included in the main chain of the blockchain.
+Stake Locking Period (SLP) determines the number of blocks when a stake transaction is locked. SLP starts at the block that contains the stake transaction. So, if the stake transaction is included in the block H, and SLP is T blocks, then stake transaction will be unlocked at block H + T. Since the blockchain must guarantee the locking of stake transactions, we consider the stake becomes active only after a number of blocks. We call this number Stake Validation Period (SVP). SVP increases the chances the stake transaction will not be included into an alternative chain.
 
 Since SVP creates a downtime period between unlocking previous and validation of a new stake transaction, for every supernode with the previous stake transaction unlocked, we introduce Trusted Re-staking Period (TRP). TRP determines the number of blocks during which supernode is allowed to participate in RTA validation even if it has no locked stake. This also gives supernode owners some time to submit a new stake transaction for their supernode. If during TRP supernode owner doesn't renew its stake transaction, the supernode will be removed from active supernode list and will not be able to participate in RTA validation.
 
@@ -62,7 +62,7 @@ An announce message has the following fields:
 * signature, generated from all message fields, using supernode private identification key;
 * hop index.
 
-An announce message is constructed by a supernode and passed to a local graftnode for further emebroadcast over the P2P network. Upon receiving an announce from a neighbour, a graftnode passes it to a local supernode, increment announce's hop index by 1, and re-send the message to other neighbours (some optimization steps are omitted here in the sake of simplicity). Therefore, both supernode and graftnode are able to utilize the mechanism of periodic announcements.
+An announce message is constructed by a supernode and passed to a local graftnode for further broadcast over the P2P network. Upon receiving an announce from a neighbour, a graftnode passes it to a local supernode, increment announce's hop index by 1, and re-send the message to other neighbours (some optimization steps are omitted here in the sake of simplicity). Therefore, both supernode and graftnode are able to utilize the mechanism of periodic announcements.
 
 Supernode uses the announce messages to update the list of active supernodes and, therefore, to build more actual authorization sample for RTA validation based on this list.
 
@@ -77,12 +77,12 @@ To protect user data and prevent it from being read by recipients other than exp
 
 ## Single Recipient Message Encryption
 To encrypt a message to the single recipient, supernode
-* Forms message and convert it in the byte array.
+* Forms the message and convert it into a byte array.
 * Using public identification key of receiver's supernode asymmetrically encrypts the message.
 
 ## Multiple Recipients Message Encryption
 To encrypt a message to the multiple recipients, supernode
-* Forms message and convert it in the byte array.
+* Forms the message and convert it into a byte array.
 * Generates a symmetric encryption key called message key.
 * Encrypts message using a message key.
 * Asymmetrically encrypts the message key for each recipient using its public identification key.
