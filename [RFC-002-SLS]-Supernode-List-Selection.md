@@ -1,5 +1,5 @@
 # Supernode List Updating
-> **AoS** - Age of stake: the value determines reliability of stake based on stake amount and number of blocks  passed after stake activation, `AoS = StakeAmount * StakeTxBlockNumber`
+> **AoS** - Age of stake: the value determines reliability of stake, based on stake amount and number of blocks, passed after stake activation, `AoS = StakeAmount * StakeTxBlockNumber`.
 >
 > **BSLSize** - Blockchain-based List Size: number of supernodes in Blockchain-based List.
 >
@@ -14,8 +14,8 @@
 > **RASSize** - Random Auth Sample Size: number of supernodes selected from Blockchain-based List randomly, `RASSize = ASSize - CASSize`.
 
 Active supernode lists are defined on several levels:
-* **Full Blockchain-based List** is hosted by a graftnode, and includes all supernodes with valid stake.
-* **Blockchain-based** List is hosted by a graftnode, and consists of supernodes with valid stake. This list is completely consistent over the network and can be verified by any graftnode or supernode. To validate an RTA transaction, we select a fixed number of supernodes from Blockchain-based List (this number must be large enough since it will be decreased on the next levels.)
+* **Full Blockchain-based List** is hosted by a graftnode, and includes all supernodes with valid stakes.
+* **Blockchain-based** List is hosted by a graftnode, and consists of supernodes with valid stakes, taken from Full Blockchain-based List. This list is completely consistent over the network and can be verified by any graftnode or supernode. To validate an RTA transaction, we select a fixed number of supernodes from Blockchain-based List (this number must be large enough since it will be decreased on the next levels.)
 * **Supernode-based List** is hosted by a supernode, and consists of the supernodes from Blockchain-based List, known to send announces. On this level, the list isn't completely consistent over the network but our chance that selected supernodes are online at that moment of time is high. For the next step of RTA validation, we select a fixed number of supernodes from Supernode-based List to participate in the auth sample.
 * **Auth Sample List** is the list of supernodes, selected for RTA transaction validation. The current number of supernode in the auth sample is 8.
 * Supernode keeps track of other supernodes in the network, using **Announcement List**.
@@ -51,7 +51,7 @@ To form an Auth Sample list, supernode performs the following operations:
 
 This algorithm has the following advantages:
 
-1. Consistency, since it based on consistent Blockchain-based List
+1. Consistency, since it based on consistent Blockchain-based List.
 2. Auth Sample is unique for each payment since it depends from payment id.
 3. Can be potentially restored on any graft node or supernode with the probability of supernode activity.
 4. There is a good chance two sequential sets of Auth Sample participants overlap, and hence, RTA validation becomes even more consistent.
