@@ -42,7 +42,7 @@ To form an Auth Sample list, supernode performs the following operations:
 2. Using the retrieved Blockchain-based List and Announcement List, supernode selects Auth Sample list by:
     1. Sorting Blockchain-based List by age of stake (alternatively, can be based on supernode public identification keys or block number with supernode stake transaction).
     2. Selecting the first SASSize of supernodes from sorted Blockchain-based List. If some of this supernodes are inactive, supernode skips them and gets next until it selects SASSize supernodes.
-    3. Extends Blockchain-based List by duplicating supernodes to get at least 256 supernodes in the list.
+    3. Extending Blockchain-based List by duplicating supernodes to get at least 256 supernodes in the list.
     4. Retrieving payment id (hexadecimal encoded), splitting it into byte.
     5. Using these one-byte numbers as indexes to select RASSize supernode from extended supernode list. If selected supernode is inactive or has already been selected, supernode increases the index by one and check next supernode in the list until it found active and unselected supernode. Then it moves to the next one-byte number and searches for next supernode.
 
