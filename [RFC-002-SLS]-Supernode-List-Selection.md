@@ -25,7 +25,6 @@ In order to ensure unique and random RTA Payment ID, and, therefore, prevent pos
 Active supernode lists are defined on several levels:
 * **Full Blockchain-based List** is hosted by a graftnode, and includes all supernodes with valid stakes.
 * **Blockchain-based** List is hosted by a graftnode, and consists of supernodes with valid stakes, taken from Full Blockchain-based List. This list is completely consistent over the network and can be verified by any graftnode or supernode. To validate an RTA transaction, we select a fixed number of supernodes from Blockchain-based List (this number must be large enough since it will be decreased on the next levels.)
-* **Supernode-based List** is hosted by a supernode, and consists of the supernodes from Blockchain-based List, known to send announces. On this level, the list isn't completely consistent over the network but our chance that selected supernodes are online at that moment of time is high. For the next step of RTA validation, we select a fixed number of supernodes from Supernode-based List to participate in the auth sample.
 * **Auth Sample List** is the list of supernodes, selected for RTA transaction validation. The current number of supernode in the auth sample is 8.
 * Supernode keeps track of other supernodes in the network, using **Announcement List**.
 
@@ -42,6 +41,19 @@ To form a Blockchain-based List from Full Blockchain-based List for the current 
 1. Gets Full Blockchain-based List and Blockchain-based List for previous block hash.
 2. Sorts previous Blockchain-based List by age of stake and randomly selects PBLSize supernodes from it.
 3. Sorts Full Blockchain-based List by age of stake and randomly selects RBLSize supernodes from it.
+
+# Selecting Blockchain-based List
+
+To form the blockchain-based list from the full blockchain-based list for some block, graftnode performs the following operations:
+
+1. Gets block hash (hexadecimal encoded) for the block, for which we build Blockchain-based List, and splits it into bytes.
+2. Gets Blockchain-based List for the previous block hash:
+    1. Sorts previous Blockchain-based List by age of stake.
+    2. Gets first PBLSize bytes from splited block hash and selects PBLSize supernodes from it, using these one-byte numbers as indexes. If selected supernode is already selected, increase the index by one and check next supernode in the list until it found unselected supernode. Then graftnode moves to the next one-byte number and searches for next supernode. 
+3. Gets Full Blockchain-based List:
+    1. Sorts Full Blockchain-based List by age of stake.
+    2. Gets next RBLSize bytes from the splited block hash and selects RBLSize supernodes from it, using these one-byte numbers as indexes. If selected supernode is already selected, increase the index by one and check next supernode in the list until it found unselected supernode. Then graftnode moves to the next one-byte number and searches for next supernode.
+4. Joins both sublists into one list.
 
 # Selecting Auth Sample List
 
