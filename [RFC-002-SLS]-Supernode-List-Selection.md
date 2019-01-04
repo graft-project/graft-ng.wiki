@@ -62,5 +62,4 @@ This algorithm has the following advantages:
 
 1. Consistency, since it based on consistent Blockchain-based List.
 2. Auth Sample is unique for each payment since it depends from payment id.
-3. Can be potentially restored on any graft node or supernode with the probability of supernode activity.
-4. There is a good chance two sequential sets of Auth Sample participants overlap, and hence, RTA validation becomes even more consistent.
+3. Auth Sample can be always validated by any graftnode or supernode using a sequential selection algorithm.
