@@ -72,6 +72,42 @@ Whenever two supernodes need to communicate, the sender issues a message, settin
 
 This mechanism allows us to maximize chances for a message to be delivered while minimizing delivery time and traffic overhead.
 
+# Announcement-based Messaging
+Since supernodes don't know about the IP addresses of each other, they cannot communicate with each other directly. All the communication between supernodes happens oner P2P network, using communication channels, created during sending of announces. There are three types of communication messages that can be sent using announcement-based communication channels: broadcast, multicast and unicast.
+To protect messages from the data change by unfair supernodes, each message contains a public identification key and be signed by supernode's private identification key. The created signature should be included in the message.
+
+## Broadcast
+The broadcast is the message which hasn't a direct receiver and sent to all supernodes in the network. The broadcast is the closest to regular P2P messages and send in the same way as the announce message - from one node to all its peers and so on. The broadcast message contains the following fields:
+
+* sender_address - sender's supernode public identification key;
+* wait_answer - a boolean flag which determines that each receiver of this message should send its answer to the sender or not (answer sends using unicast message);
+* data - serialized message data, which can be read on receiver's supernode;
+* callback_uri - receiver's supernode endpoint to which will be sent the message;
+* signature - the signature byte array of the signed message (including sender_address, wait_answer, data and callback_uri fields), also used as message identifier;
+* hop - the hop index, which automatically added by graftnode, when it determines communication tunnels for the message.
+
+## Multicast
+The multicast is the message which sent to multiple receivers. For sending the multicast message, graftnode chooses three tunnels for each receiver's supernode and sends the message through them only one time. There are no need to send a multicast message to the tunnel multiple times even if few receivers use same tunnels since a multicast message contains all data for all receivers. The multicast message contains the same fields as the broadcast message with one additional field which contains the list of message receivers:
+
+* sender_address - sender's supernode public identification key;
+* receiver_addresses - the list of receiver's supernode public identification keys;
+* wait_answer - a boolean flag which determines that each receiver of this message should send its answer to the sender or not (answer sends using unicast message);
+* data - serialized message data, which can be read on receiver's supernode;
+* callback_uri - receiver's supernode endpoint to which will be sent the message;
+* signature - the signature byte array of the signed message (including sender_address, receiver_addresses, wait_answer, data and callback_uri fields), also used as message identifier;
+* hop - the hop index, which automatically added by graftnode, when it determines communication tunnels for the message.
+
+## Unicast
+The unicast is the message which sent to the single receiver. For sending the unicast message, graftnode chooses three tunnels for receiver's supernode and sends the message through them. The unicast message contains the same fields as the broadcast message with one additional field which contains message receiver:
+
+* sender_address - sender's supernode public identification key;
+* receiver_address - receiver's supernode public identification key;
+* wait_answer - a boolean flag which determines that each receiver of this message should send its answer to the sender or not (answer sends using unicast message);
+* data - serialized message data, which can be read on receiver's supernode;
+* callback_uri - receiver's supernode endpoint to which will be sent the message;
+* signature - the signature byte array of the signed message (including sender_address, receiver_address, wait_answer, data and callback_uri fields), also used as message identifier;
+* hop - the hop index, which automatically added by graftnode, when it determines communication tunnels for the message.
+
 # Secure Supernode Communication
 To protect user data and prevent it from being read by recipients other than expected during RTA, RTA validation participants may use encrypted messages. To send such message, supernode or client needs to know the public identification keys of all receivers of this message.
 
