@@ -1,3 +1,12 @@
+# RTA Payment ID Generation
+**RTA Payment ID** is unique RTA payment identifier for payment during Real-Time Authorization. Also, RTA payment ID is used in Auth Sample selection algorithm as a unique and randomized vector of indexes on the Blockchain-based List. For more details see "Selecting Auth Sample List" section.
+In order to ensure unique and random RTA Payment ID, and, therefore, prevent possible fraud on the side of PoS Proxy supernode, it's calculated by other supernodes as a strong hash of PoS Proxy public identification key, from a pair, generated for each payment. Such an RTA Payment ID generation algorithm has several advantages:
+
+* RTA Payment ID cannot be counterfeit using, for example, indexes of supernodes known by PoS Proxy Supernode;
+* RTA Payment ID is unique since PoS Proxy needs a new one-time identification key, as well as an RTA payment ID, for each RTA payment;
+* RTA Payment ID is random and unpredictable, therefore, an auth sample will be unique for each RTA;
+* The correctness of RTA Payment ID can be always easily checked by generating it from one-time public identification key, which included into RTA transaction. 
+
 # Supernode List Updating
 > **AoS** - Age of stake: the value determines reliability of stake, based on stake amount and number of blocks, passed after stake activation, `AoS = StakeAmount * StakeTxBlockNumber`.
 >
