@@ -59,17 +59,19 @@ To validate RTA Transaction graftnode should perform several checks:
     2. remote supernode replies on this request and returns payment data encrypted by the public identification key of a supernode required the data. The reply is sent as a unicast async message.
 7. Wallet
 * builds graft transaction, distributing fee over auth sample and Pos Proxy Supernode (more details on that can be found in the whitepaper);
-* stores RTA payment id, PoS Proxy Supernode's one-time identification key (cryptonode will need it to validate Pos Proxy signature), auth sample supernode public identification keys (cryptonode will need it to validate auth sample signatures) to transaction_header.extra, and 
+* stores RTA payment id, PoS Proxy Supernode's one-time identification key (graftnode will need it to validate Pos Proxy signature), auth sample supernode public identification keys (graftnode will need it to validate auth sample signatures) to transaction_header.extra,
 * signs transaction.
+* sends transaction blob and transaction private key to the Wallet Proxy Supernode.
 
-8. Wallet generates message key, encrypts transaction blob and transaction private key using message key, and then encrypts 1 + 8 copies of the message key, using PoS Proxy one-time identification key and auth sample supernode identification keys. After that, wallet sends encrypted transaction, transaction private key and message keys to the Wallet Proxy Supernode. Note: POS Proxy Supernode's one-time identification key and fee should be stored in the separate field apart of auth sample addresses.
-9. Once Wallet Proxy Supernode receives wallet request with the transaction data:
-    1. it broadcasts pay status with status = payment_pending  over all the members of the P2P network;
-    2. it multicasts request data to the auth sample supernodes and PoS Proxy Supernode.
-10. Auth sample Supernode or PoS Proxy Supernode that receives encrypted payment data, decrypts it using private identification key and approves or rejects the RTA transaction. To do this, supernode does next operations:
+8. Once Wallet Proxy Supernode receives wallet request with the transaction blob and transaction private key, it:
+    1. broadcasts pay status with status = payment_pending  over all the members of the P2P network;
+    2. generates message key, encrypts transaction blob and transaction private key using message key, and then encrypts 1 + 8 copies of the message key, using PoS Proxy one-time identification key and auth sample supernode identification keys. 
+    3. multicasts encrypted transaction, transaction private key and message keys to the auth sample supernodes and PoS Proxy Supernode.
+
+9. Auth sample Supernode or PoS Proxy Supernode that receives encrypted payment data, decrypts it using private identification key and approves or rejects the RTA transaction. To do this, supernode does next operations:
     1. PoS Proxy Supernode validates tx amount which sent to the PoS (since it knows PoS public wallet address) and tx fee which sent to PoS Proxy Supernode. If all validations pass, PoS Proxy Supernode signs transaction with the one-time private identification key generated in step 2, stores it in transaction extra data field and multicasts the signed transaction to the auth sample. If some validations are failed, PoS Proxy Supernode broadcasts pay failed status over the network.
     2. Auth sample members validate tx by checking its own fee amount and by checking if tx key images of the transaction already exist in the blockchain, tx pool or the list of RTA transactions currently processed by supernode (double-spent check). After validation, each auth sample member adds its vote about approval or rejection of transaction and signs it using its private identification key (Note: The vote must be part of signed data). Then, each auth sample member multicasts the signed transaction to the other supernodes in the auth sample and PoS Proxy Supernode.
-11. Each supernode from auth sample and PoS Proxy Supernode receives notification from other auth sample supernodes and handles it by checking votes and signatures:
+10. Each supernode from auth sample and PoS Proxy Supernode receives notification from other auth sample supernodes and handles it by checking votes and signatures:
     > To prevent unpredicted states (for example, when one supernode has valid approval state (5/8) and another supernode has valid rejection state (2/8)), RTA quorum must be selected with the minimal intersection between approval and rejection conditions. The most optimal configuration in the case of 8 supernodes is 6/8 for approval condition and 3/8 for rejection condition.
 
     1. The consensus of approval: Transaction considered as valid as soon as at least 6 out of 8 auth sample members and PoS Proxy (always!!!) approved it.
@@ -77,11 +79,11 @@ To validate RTA Transaction graftnode should perform several checks:
     3. When any auth sample supernode or PoS Proxy Supernode gets in:
         1. the final approval state (receives 6-out-of-8-and-PoS-Proxy approvals), it fills rta_signatures and sends RTA transaction to its cryptonode. In this way, most of the supernodes who voted transaction will be sent transaction to pool simultaneously and will obviously get "double spend" error, so in case some supernode will receive double spend here - it just ignores it.
         2. the final rejection state (3-out-of-8-or-PoS-Proxy rejections), it broadcasts failed pay status over the network.
-12. Graftnode that handles RTA transaction validates:
+11. Graftnode that handles RTA transaction validates:
     1. Correctness of the selected auth sample;
     2. Signature and corresponding vote from each auth sample's member;
     3. PoS Proxy signature;
     4. The transaction itself (as usual).
-13. Once the graftnode accepts the transaction, supernode, which submitted it to the cryptonode, broadcasts successful pay status over the network;  
-14. Each supernode handles status updating message, checks signature and updates status for given payment only if signature validation passes. Each supernode which sent the request for status updating must sign this request using its private identification keys.
-15. Wallet and PoS ask their proxy supernodes or any other supernode and update their status.
+12. Once the graftnode accepts the transaction, supernode, which submitted it to the cryptonode, broadcasts successful pay status over the network;  
+13. Each supernode handles status updating message, checks signature and updates status for given payment only if signature validation passes. Each supernode which sent the request for status updating must sign this request using its private identification keys.
+14. Wallet and PoS ask their proxy supernodes or any other supernode and update their status.
