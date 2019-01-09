@@ -1,3 +1,6 @@
+# Validation Flow Sequence Diagram
+[[images/rta-beta-pflow.png|Validation Flow Sequence Diagram]]
+
 # RTA Transaction
 RTA Transaction is an extended version of the regular transaction which requires RTA validation by authorization sample and PoS Proxy supernode. Since, in case of RTA validation, an additional fee is to be payed to authorization sample and PoS Proxy Supernode, RTA Transaction is always a multi-destination transaction, and amount of the main transaction is calculated using the formula:
 ```
