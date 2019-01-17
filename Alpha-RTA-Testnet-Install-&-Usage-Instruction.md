@@ -83,7 +83,7 @@ Where `<build directory>` is any directory, for example, `$HOME/supernode`.
 
 9. Run CMake:
 ```
-cmake -DENABLE_SYSLOG=ON <project root>
+cmake <project root>
 ```
 Where `<project root>` is location of your project files; if you downloaded the source into your home directory, it is `$HOME/graft-ng`.
 
