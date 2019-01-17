@@ -1,4 +1,3 @@
-# [WIP]
 # Requirements
 **OS**: Ubuntu **18.04** LTS Bionic
 
@@ -223,9 +222,9 @@ graftnoded --detach
 graftnoded --detach --testnet
 ```
 ```
-    --detach  - Running service in background. Running without "--detach" will provide on screen 
-                visual daemon log and alscrelow to invoke daemon commands.
-    --testnet - Running on test network.
+    --detach  - Running service in the background. Running without "--detach" will provide on
+                screen visual daemon log and alscrelow to invoke daemon commands.
+    --testnet - Running on the test network.
 ```
 3. Additional Graft Network daemon functions:
 ```
@@ -292,7 +291,7 @@ To collect additional information about the issue:
  * Run graftnode with option --log-level 3
  * Run supernode with option --log-level 2
 2. Use Alpha RTA seed nodes:
- * Connect to specific supernode (only http) to localize issue:
+ * Connect to specific supernode (only HTTP) to localize issue:
 ```
 	18.214.197.224:28690
 	18.214.197.50:28690
