@@ -213,13 +213,8 @@ Download macOS packages for desktop clients (**Graft Point-of-Sale** and **Graft
  * *graft-wallet-cli* - Graft Network CLI Wallet.
 
 2. Running Graft Network daemon
- * **Option A**:
 ```
-graftnoded --detach
-```
- * **Option A (Testnet)**:
-```
-graftnoded --detach --testnet
+graftnoded --testnet --detach
 ```
 ```
     --detach  - Running service in the background. Running without "--detach" will provide on
