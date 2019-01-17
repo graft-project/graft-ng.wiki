@@ -1,6 +1,10 @@
 # Validation Flow Sequence Diagram
 [[images/rta-beta-pflow.png|Validation Flow Sequence Diagram]]
 
+> **Open Issue**
+>
+> Fake Transaction Protection for RTA Validation: We should guarantee that user cannot submit the regular transaction with the same tx key images as in RTA transaction (potential double-spent) in pre-mined blocks after successful RTA validation to double-spent RTA transaction. The best solution at this moment is lock regular transaction and validate all transactions through auth sample.
+
 # RTA Transaction
 RTA Transaction is an extended version of the regular transaction which requires RTA validation by PoS, authorization sample and proxy supernodes (PoS and Wallet.) Since, in case of RTA validation, an additional fee is to be paied to authorization sample and proxy supernodes, RTA Transaction is always a multi-destination transaction, and transaction amount sent to PoS is calculated using the formula:
 ```
@@ -121,7 +125,7 @@ To validate RTA Transaction graftnode should perform several checks:
     >    * supernode receives a valid PoS signature,
     >    * supernode receives at least 6 out of 8 approvals until validation timeout,
     >    * supernode receives valid PoS and Wallet Proxy Supernode signatures
-    >
+
     > **Consensus of Rejection (CoR)**: Transaction considered invalid as soon as
     >    * supernode receives an invalid PoS signature (fail status message from PoS),
     >    * supernode receives a rejection from some auth sample member
