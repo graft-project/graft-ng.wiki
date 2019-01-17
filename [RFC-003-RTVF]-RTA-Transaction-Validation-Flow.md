@@ -1,5 +1,5 @@
 # Validation Flow Sequence Diagram
-[[images/rta-beta-pflow.png|Validation Flow Sequence Diagram]]
+[[images/rta-beta-pflow-v2.png|Validation Flow Sequence Diagram]]
 
 > **Open Issue**
 >
