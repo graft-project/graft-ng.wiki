@@ -7,7 +7,7 @@
 
     * [[Design] Authorization Sample Selection Algorithm](https://github.com/graft-project/graft-ng/wiki/%5BDesign%5D-Authorization-Sample-Selection-Algorithm)
 
-* Instructions
+* **Instructions**
     * [Alpha RTA Testnet Install & Usage Instruction](https://github.com/graft-project/graft-ng/wiki/Alpha-RTA-Testnet-Install-&-Usage-Instruction)
 
 ***
