@@ -31,27 +31,33 @@
 # Installation
 ## Build Graft Supernode
 
-1. Install git (if not installed already):
+1. Update packages database
+```
+sudo apt-get update
+```
+
+
+2. Install git (if not installed already):
 ```
 sudo apt-get install -y git
 ```
-2. Clone Graft Supernode from GitHub repository: https://github.com/graft-project/graft-ng.git 
+3. Clone Graft Supernode from GitHub repository: https://github.com/graft-project/graft-ng.git 
 ```
 git clone --recursive https://github.com/graft-project/graft-ng.git
 ```
-3. Go to `graft-ng` directory:
+4. Go to `graft-ng` directory:
 ```
 cd graft-ng
 ```
-4. Switch to `alpha4` branch:
+5. Switch to `alpha4` branch:
 ```
 git checkout alpha4
 ```
-5. Update submodules:
+6. Update submodules:
 ```
 git submodule update --init --recursive
 ```
-6. Install cryptonode dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
+7. Install cryptonode dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
   * **Option A** - use following command line:
 ```
 sudo apt-get -y install build-essential cmake \
@@ -66,7 +72,7 @@ sudo apt-get -y install build-essential cmake \
 ```
 You can find it in the supernode by path `<supernode_project_path>/graft-ng/modules/cryptonode/`.
 
-7. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/alpha4#dependencies
+8. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/alpha4#dependencies
 ```
 sudo apt-get -y install build-essential cmake \
                   pkg-config libboost-all-dev \
@@ -74,20 +80,20 @@ sudo apt-get -y install build-essential cmake \
                   check libpcre3-dev rapidjson-dev \
                   libreadline-dev
 ```	
-8. Create build directory:
+9. Create build directory:
 ```
 mkdir -p <build directory>
 cd <build directory>
 ```
 Where `<build directory>` is any directory, for example, `$HOME/supernode`.
 
-9. Run CMake:
+10. Run CMake:
 ```
 cmake <project root>
 ```
 Where `<project root>` is location of your project files; if you downloaded the source into your home directory, it is `$HOME/graft-ng`.
 
-10. Start the build:
+11. Start the build:
  * **Option A (Use single CPU)**:
 ```
 make
@@ -98,9 +104,9 @@ make -j2
 ```
 for "-j" param select appropriate number of CPU cores available on your system.
 
-11. Wait until compilation finished.
-12. Find Graft Supernode executable (supernode) in the `<build directory>`.
-13. Find Graft Node (graftnoded), Graft Wallet CLI (graft-wallet-cli) executables in the `<build directory>/BUILD/bin`.
+12. Wait until compilation finished.
+13. Find Graft Supernode executable (supernode) in the `<build directory>`.
+14. Find Graft Node (graftnoded), Graft Wallet CLI (graft-wallet-cli) executables in the `<build directory>/BUILD/bin`.
 
 ## Build Graft Node
 
