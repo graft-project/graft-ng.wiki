@@ -178,13 +178,13 @@ Additional options:
 **Note**: Please don’t run Alpha RTA Testnet on the same server as public testnet.
 
 ## Graft Supernode Configuration
-1. [**NOTE: Only for new setup**] Having built supernode binary (`supernode`), please copy `<graft_ng-source-dir>/data/config.ini` to the same directory as `graft_server` binary.
+1. [**NOTE: Only for new setup**] Having built supernode binary (`supernode`), please copy `<graft_ng-source-dir>/data/config.ini` to the same directory as `supernode` binary.
 2. Run `supernode` binary, let it run for few seconds and stop it with `CTRL-C`. Ignore any errors in console. This will automatically create stake wallet for your supernode.
 3. Go to `~/.graft/supernode/data/stake-wallet` and note wallet address from `stake-wallet.address.txt`. Request stake amount for your supernode by sending  email to `alpha@graft.network` with your wallet address - we will load up your stake wallet with testnet coins.
 4. Once you received coins and coins are unlocked - the supernode is ready to be used - run `supernode` binary having `config.ini` in the same directory as binary. It make sense to redirect the log to a file - in case any bug we might request a log from you. This can be done with the following starter script:
 ```
 #!/bin/bash
-./graft_server --log-file <path_to_log_file>
+./supernode --log-file <path_to_log_file>
 ```
 
 ## Graft Clients (Point-of-Sale and Wallet) Configuration
