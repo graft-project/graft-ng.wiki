@@ -1,11 +1,24 @@
-# Validation Flow Sequence Diagram
+<h1 align="center">RTA Transaction Validation Flow</h1>
+<h3 align="center">Draft, v0.2</h3>
+
+***
+
+### Change Log
+| Date       | RFC Version |
+|------------|-------------|
+| 01/09/2019 | 0.1         |
+| 01/18/2019 | 0.2         |
+
+***
+
+## Validation Flow Sequence Diagram
 [[images/rta-beta-pflow-v2.png|Validation Flow Sequence Diagram]]
 
 > **Open Issue**
 >
 > **Fake Transaction Protection for RTA Validation**: We should guarantee that user cannot submit the regular transaction with the same tx key images as in RTA transaction (potential double-spent) in pre-mined blocks after successful RTA validation to double-spent RTA transaction. The best solution at this moment is lock regular transaction and validate all transactions through auth sample.
 
-# RTA Transaction
+## RTA Transaction
 RTA Transaction is an extended version of the regular transaction which requires RTA validation by PoS, authorization sample and proxy supernodes (PoS and Wallet.) Since, in case of RTA validation, an additional fee is to be paid to authorization sample and proxy supernodes, RTA Transaction is always a multi-destination transaction, and transaction amount sent to PoS is calculated using the formula:
 ```
 RtaTxAmount = FullTxAmount - ASSize * ASFee - PoSProxyFee - WalletProxyFee
@@ -18,18 +31,18 @@ where **FullTxAmount** - full transaction amount, **ASSize** - Auth Sample Size 
 
 Transaction private key must participate in RTA Transaction. However, in the sake of privacy, the key should not be added to transaction extra data and is to be provided separately. The transaction and transaction private key must be encrypted, using [Multiple Recipients Message Encryption](https://github.com/graft-project/graft-ng/wiki/%5BRFC-001-GSD%5D-General-Supernode-Design#multiple-recipients-message-encryption).
 
-# RTA Transaction Validation
+## RTA Transaction Validation
 RTA Transaction must be validated by PoS, authorization sample supernodes and proxy supernodes. During RTA validation all of them own different goals. PoS validates the amount of the transaction. Each auth sample supernode validates key images of RTA transaction (classical double-spent check) and the validation fee.
 PoS and Wallet Proxy Supernodes validate the service fee.
 
-# RTA Transaction Validation by PoS
+## RTA Transaction Validation by PoS
 When PoS receives RTA transaction data for RTA validation, it performs the following operations:
 1. Decrypts received RTA transaction data:
     1. Decrypts message key using its private one-time identification key.
     2. Decrypts RTA transaction and transaction private key using message key.
 2. Checks amount in the transaction, using transaction private key and PoS public wallet address based on [Monero Prove Payment Mechanism](https://www.getmonero.org/resources/user-guides/prove-payment.html).
 
-# RTA Transaction Validation by Auth Sample Supernode
+## RTA Transaction Validation by Auth Sample Supernode
 When a supernode in auth sample receives RTA transaction data for RTA validation, it performs the following operations:
 1. Decrypts received RTA transaction data:
     1. Decrypts message key using its supernode private identification key.
@@ -38,14 +51,14 @@ When a supernode in auth sample receives RTA transaction data for RTA validation
 3. Validates transaction key images (double-spent check) in the blockchain, transaction pool and the list of currently processing RTA Transaction on supernode.
 4. Checks the validation fee using transaction private key and its supernode public wallet address based on [Monero Prove Payment Mechanism](https://www.getmonero.org/resources/user-guides/prove-payment.html).
 
-# RTA Transaction Validation by Proxy Supernodes
+## RTA Transaction Validation by Proxy Supernodes
 When PoS or Wallet Proxy Supernode receives RTA transaction data for RTA validation, it performs following operations:
 1. Decrypts received RTA transaction data:
     1. Decrypts message key using PoS or Wallet Proxy Supernode private identification key.
     2. Decrypts RTA transaction and transaction private key using message key.
 2. Checks the service fee, using transaction private key and proxy supernode public wallet address based on [Monero Prove Payment Mechanism](https://www.getmonero.org/resources/user-guides/prove-payment.html).
 
-# Blockchain RTA Transaction Validation
+## Blockchain RTA Transaction Validation
 To validate RTA Transaction graftnode should perform several checks:
 1. Checks correctness of auth sample for transaction validation. For this, graftnode gets Blockchain-based List and checks if selected auth sample supernodes listed in the transaction are eligible to participate in auth sample for this transaction.
 2. Checks PoS signature.
@@ -53,7 +66,7 @@ To validate RTA Transaction graftnode should perform several checks:
 4. Checks PoS and Wallet Proxy Supernode signatures.
 5. Regular key image checking (double spent checking.)
 
-# Validation Flow Description
+## Validation Flow Description
 
 1. PoS generates PoS one-time identification keypair and RTA payment ID based on PoS public one-time identification key. Then PoS sends RTA payment ID to Proxy Supernode and asks payment block number, payment block hash, and Auth Sample Data (8 pairs of the supernode public identification key and public wallet address, see [Selecting Auth Sample Supernode List](https://github.com/graft-project/graft-ng/wiki/%5BRFC-002-SLS%5D-Supernode-List-Selection#selecting-auth-sample-list)).
 
