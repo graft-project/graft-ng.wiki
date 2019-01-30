@@ -1,6 +1,21 @@
 # Table of Contents
-1. [Requirements](#requirements)
-2. [Default Alpha RTA Configuration](#default-alpha-rta-configuration)
+* [Requirements](#requirements)
+* [Default Alpha RTA Configuration](#default-alpha-rta-configuration)
+    * [Ports](#ports)
+    * [DNS](#dns)
+* [Installation](#installation)
+    * [Build Graft Supernode](#build-graft-supernode)
+    * [Build Graft Node](#build-graft-node)
+* [Configuration of Alpha RTA Environment](#configuration-of-alpha-rta-environment)
+    * [Graft Node Configuration](#graft-node-configuration)
+    * [Graft Supernode Configuration](#graft-supernode-configuration)
+    * [Graft Clients (Point-of-Sale and Wallet) Configuration](#graft-clients-point-of-sale-and-wallet-configuration)
+* [Appendix 1. Running Graft Node](#appendix-1-running-graft-node)
+* [Appendix 2. Graft CLI Wallet Commands](#appendix-2-graft-cli-wallet-commands)
+    * [Creating a wallet and connecting to the local testnet node](#creating-a-wallet-and-connecting-to-the-local-testnet-node)
+    * [Opening an existing wallet](#opening-an-existing-wallet)
+    * [Restoring an existing wallet](#restoring-an-existing-wallet)
+* [Appendix 3. Reporting Bugs, Suggestions, and Information Requests](#appendix-3-reporting-bugs-suggestions-and-information-requests)
 
 # Requirements
 **OS**: Ubuntu **18.04** LTS Bionic
