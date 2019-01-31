@@ -4,6 +4,7 @@
     * [Ports](#ports)
     * [DNS](#dns)
 * [Installation](#installation)
+    * [Environment Preparation](#environment-preparation)
     * [Build Graft Supernode](#build-graft-supernode)
     * [Build Graft Node](#build-graft-node)
 * [Configuration of Alpha RTA Environment](#configuration-of-alpha-rta-environment)
@@ -48,35 +49,36 @@
 **testnet-dev-seed.graft.network** - wallet proxy supernode load balancer DNS.
 
 # Installation
-## Build Graft Supernode
 
-1. Update packages database
+## Environment Preparation
+1. Update package index lists:
 ```
 sudo apt-get update
 ```
-
-
 2. Install git (if not installed already):
 ```
 sudo apt-get install -y git
 ```
-3. Clone Graft Supernode from GitHub repository: https://github.com/graft-project/graft-ng.git 
+
+## Build Graft Supernode
+
+1. Clone Graft Supernode from GitHub repository: https://github.com/graft-project/graft-ng.git 
 ```
 git clone --recursive https://github.com/graft-project/graft-ng.git
 ```
-4. Go to `graft-ng` directory:
+2. Go to `graft-ng` directory:
 ```
 cd graft-ng
 ```
-5. Switch to `alpha4` branch:
+3. Switch to `alpha4` branch:
 ```
 git checkout alpha4
 ```
-6. Update submodules:
+4. Update submodules:
 ```
 git submodule update --init --recursive
 ```
-7. Install cryptonode dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
+5. Install cryptonode dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
   * **Option A** - use following command line:
 ```
 sudo apt-get -y install build-essential cmake \
@@ -91,7 +93,7 @@ sudo apt-get -y install build-essential cmake \
 ```
 You can find it in the supernode by path `<supernode_project_path>/graft-ng/modules/cryptonode/`.
 
-8. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/alpha4#dependencies
+6. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/alpha4#dependencies
 ```
 sudo apt-get -y install build-essential cmake \
                   pkg-config libboost-all-dev \
@@ -99,20 +101,20 @@ sudo apt-get -y install build-essential cmake \
                   check libpcre3-dev rapidjson-dev \
                   libreadline-dev
 ```	
-9. Create build directory:
+7. Create build directory:
 ```
 mkdir -p <build directory>
 cd <build directory>
 ```
 Where `<build directory>` is any directory, for example, `$HOME/supernode`.
 
-10. Run CMake:
+8. Run CMake:
 ```
 cmake <project root>
 ```
 Where `<project root>` is location of your project files; if you downloaded the source into your home directory, it is `$HOME/graft-ng`.
 
-11. Start the build:
+9. Start the build:
  * **Option A (Use single CPU)**:
 ```
 make
@@ -123,31 +125,27 @@ make -j2
 ```
 for "-j" param select appropriate number of CPU cores available on your system.
 
-12. Wait until compilation finished.
-13. Find Graft Supernode executable (supernode) in the `<build directory>`.
-14. Find Graft Node (graftnoded), Graft Wallet CLI (graft-wallet-cli) executables in the `<build directory>/BUILD/bin`.
+10. Wait until compilation finished.
+11. Find Graft Supernode executable (supernode) in the `<build directory>`.
+12. Find Graft Node (graftnoded), Graft Wallet CLI (graft-wallet-cli) executables in the `<build directory>/BUILD/bin`.
 
 ## Build Graft Node
 
 Note: Normally you don't need to build Graft Node separately, it currently builds as a part of supernode project.
 
-1. Install git (if not installed already):
-```
-sudo apt-get install -y git
-```
-2. Clone Graft Network from GitHub repository: https://github.com/graft-project/GraftNetwork.git
+1. Clone Graft Network from GitHub repository: https://github.com/graft-project/GraftNetwork.git
 ```
 git clone https://github.com/graft-project/GraftNetwork.git
 ```
-3. Go to GraftNetwork directory:
+2. Go to GraftNetwork directory:
 ```
 cd GraftNetwork
 ```
-4. Switch to rta-alpha4 branch:
+3. Switch to rta-alpha4 branch:
 ```
 git checkout rta-alpha4
 ```
-5. Install dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
+4. Install dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
  * **Option A** - use following command line:
 ```
 sudo apt-get -y install build-essential cmake \
@@ -160,7 +158,7 @@ sudo apt-get -y install build-essential cmake \
 ```
 ./install_dependencies.sh
 ```	
-6. Start the build: 
+5. Start the build: 
  * **Option A (Use single CPU)**:
 ```
 make release-syslog
@@ -175,8 +173,8 @@ In order to build standalone binaries (i.e. to upload it to the server where no 
 ```
 make -j2 release-syslog-static
 ```
-7. Wait until compilation finished (Approximate 21 minutes using AWS T2 Medium).
-8. Find Graft Node executable (graftnoded) and Graft CLI Wallet in the `<your GraftNetwork path>/GraftNetwork/build/release/bin`.
+6. Wait until compilation finished (Approximate 21 minutes using AWS T2 Medium).
+7. Find Graft Node executable (graftnoded) and Graft CLI Wallet in the `<your GraftNetwork path>/GraftNetwork/build/release/bin`.
 
 # Configuration of Alpha RTA Environment
 ## Graft Node Configuration
