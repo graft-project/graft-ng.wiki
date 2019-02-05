@@ -20,7 +20,7 @@ In order to ensure unique and random RTA Payment ID, and, therefore, prevent pos
 >
 > **SASSize** - Sequential Auth Sample Size: number of supernodes selected from Blockchain-based List sequentially.
 >
-> **RASSize** - Random Auth Sample Size: number of supernodes selected from Blockchain-based List randomly, `RASSize = ASSize - CASSize`.
+> **RASSize** - Random Auth Sample Size: number of supernodes selected from Blockchain-based List randomly, `RASSize = ASSize - SASSize`.
 
 Active supernode lists are defined on several levels:
 * **Full Blockchain-based List** is hosted by a graftnode, and includes all supernodes with valid stakes.
