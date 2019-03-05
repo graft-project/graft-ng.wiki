@@ -16,6 +16,7 @@
     * [Creating a wallet and connecting to the local testnet node](#creating-a-wallet-and-connecting-to-the-local-testnet-node)
     * [Opening an existing wallet](#opening-an-existing-wallet)
     * [Restoring an existing wallet](#restoring-an-existing-wallet)
+    * [Sending stake transaction](#sending-stake-transaction)
 * [Appendix 3. Reporting Bugs, Suggestions, and Information Requests](#appendix-3-reporting-bugs-suggestions-and-information-requests)
 
 # Requirements
@@ -300,6 +301,36 @@ To get more information about options of Graft CLI you can run it with `--help` 
 ./<path to GraftNetwork install directory>/graft-wallet-cli --help
 ```
 To get information about actions which are available for your wallet in the Graft CLI, enter help command when opening your Graft wallet in the Graft CLI.
+
+## Sending stake transaction
+
+To send stake to your wallet via Graft CLI you need to do the following steps:
+
+1. Receive supernode public identifier key, supernode public wallet address and signature from the supernode:
+```
+curl --request GET http://<SUPERNODE_HOST>:<SUPERNODE_PORT>/dapi/v2.0/cryptonode/getwalletaddress
+```
+2. The result should look like the following output:
+```
+{
+"testnet":true,
+"wallet_public_address":"FAyaNgWCqSaBBDyXrksJwVZQxGwQ35gaZViPdsvvRt5MZ52vsUQ17QaV4f41r3WbvMP9TbW5eVAVPdhvshMX6dEpHj9SwZ1",
+"id_key":"4bdb642dfe398ceb9e78adf95f77bab2e4ad3452d5c08a14481ec1786a01398b",
+"signature":"e71ed946521d1272a760647b0990091f837fa2d56265020292ed9b7c1fcacb0d3e2c9eb3b6564fc00df2b5f3fa717fcf87d53a271a3ced9a451469f28b463307"
+}
+```
+3. Send stake transaction using graft-wallet-cli utility:
+```
+stake_transfer <SUPERNODE_WALLET_PULIC_ADDRESS> <STAKE_AMOUNT> <LOCK_BLOCKS_COUNT> <SUPERNODE_PUBLIC_ID_KEY> <SUPERNODE_SIGNATURE>
+```
+where:
+
+*  _SUPERNODE_WALLET_PULIC_ADDRESS_ is a wallet_public_address from /dapi/v2.0/cryptonode/getwalletaddress response
+*  _STAKE_AMOUNT_ is a stake amount; any amount may be sent, but transaction will be accepted as a stake transaction only if STAKE_AMOUNT is not less than 50000 GRFT;
+*  _LOCK_BLOCKS_COUNT_ is a number of blocks for transaction to be locked;
+*  _SUPERNODE_PUBLIC_ID_KEY_ is a id_key from /dapi/v2.0/cryptonode/getwalletaddress response;
+*  _SUPERNODE_SIGNATURE_ is a signature from /dapi/v2.0/cryptonode/getwalletaddress response.
+
 
 # Appendix 3. Reporting Bugs, Suggestions, and Information Requests
 Jira for reporting bugs, suggesting improvements, and asking devs for information: https://graftnetwork.atlassian.net/projects/SUP/
