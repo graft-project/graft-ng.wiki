@@ -16,7 +16,6 @@
     * [Creating a wallet and connecting to the local testnet node](#creating-a-wallet-and-connecting-to-the-local-testnet-node)
     * [Opening an existing wallet](#opening-an-existing-wallet)
     * [Restoring an existing wallet](#restoring-an-existing-wallet)
-    * [Sending stake transaction](#sending-stake-transaction)
 * [Appendix 3. Reporting Bugs, Suggestions, and Information Requests](#appendix-3-reporting-bugs-suggestions-and-information-requests)
 
 # Requirements
@@ -71,9 +70,9 @@ git clone --recursive https://github.com/graft-project/graft-ng.git
 ```
 cd graft-ng
 ```
-3. Switch to `alpha4` branch:
+3. Switch to `alpha5` branch:
 ```
-git checkout alpha4
+git checkout alpha5
 ```
 4. Update submodules:
 ```
@@ -142,9 +141,9 @@ git clone https://github.com/graft-project/GraftNetwork.git
 ```
 cd GraftNetwork
 ```
-3. Switch to rta-alpha4 branch:
+3. Switch to rta-alpha5 branch:
 ```
-git checkout rta-alpha4
+git checkout rta-alpha5
 ```
 4. Install dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
  * **Option A** - use following command line:
@@ -202,14 +201,58 @@ Additional options:
 **Note**: Please don’t run Alpha RTA Testnet on the same server as public testnet.
 
 ## Graft Supernode Configuration
-1. [**NOTE: Only for new setup**] Having built supernode binary (`supernode`), please copy `<graft_ng-source-dir>/data/config.ini` to the same directory as `supernode` binary.
-2. Run `supernode` binary, let it run for few seconds and stop it with `CTRL-C`. Ignore any errors in console. This will automatically create stake wallet for your supernode.
-3. Go to `~/.graft/supernode/data/stake-wallet` and note wallet address from `stake-wallet.address.txt`. Request stake amount for your supernode by sending  email to `alpha@graft.network` with your wallet address - we will load up your stake wallet with testnet coins.
-4. Once you received coins and coins are unlocked - the supernode is ready to be used - run `supernode` binary having `config.ini` in the same directory as binary. It make sense to redirect the log to a file - in case any bug we might request a log from you. This can be done with the following starter script:
+
+1. [**NOTE: Only for new setup**] in case you running from scratch, please [create new wallet with graft-wallet-cli](#Creating-a-wallet-and-connecting-to-the-local-testnet-node) and deposit stake amount ( > 50000 GRFT) to this wallet. In case you don't have  a test coins - please request stake amount for your supernode by sending email to alpha@graft.network with your wallet address - we will load up your stake wallet with testnet coins.
+
+**IMPORTANT NOTE:** [known bug workaround] graftnoded should be started at the moment when new wallet being generating. Otherwise you will need to “fix” the wallet by invoking command within wallet console:
 ```
-#!/bin/bash
+set refresh-from-block-height 0
+rescan_bc
+```
+2. [**NOTE: Only for existing setup**] In case you already have previous installation and valid stake wallet, please note/copy it's address (it written in file _~/.graft/supernode/data/stake-wallet.address.txt_), you will need to add it to config.ini in next steps.
+
+3. Having built supernode binary (“supernode”), please copy <graft_ng-source-dir>/data/config.ini to the same file in the directory with “supernode” binary. In case you already have a config.ini - please merge it with new one or just overwrite it.
+
+4. Edit **config.ini**: find a line **wallet-public-address=** and set your stake wallet address here.
+
+5. Run “supernode” binary having “config.ini” in the same directory as binary. It make sense to redirect the log to a file - in case any bug we might request a log from you. This can be done with the following starter script:
+ * With console output: 
+```
+cd <build directory>
 ./supernode --log-file <path_to_log_file>
 ```
+* In background:
+```
+./supernode --log-file <path_to_log_file> >/dev/null 2>&1 &
+```
+6. In order to run qualified supernode you need to send stake transaction: 
+
+a) Receive supernode public identifier key, supernode public wallet address and signature from the supernode:
+```
+curl --request GET http://<SUPERNODE_HOST>:<SUPERNODE_PORT>/dapi/v2.0/cryptonode/getwalletaddress
+```
+The result should look like the following output:
+```
+{
+"testnet":true,
+"wallet_public_address":"FAyaNgWCqSaBBDyXrksJwVZQxGwQ35ga...",
+"id_key":"4bdb642dfe398ceb9e78adf95f77bab2e4ad3452d5c08a1...",
+"signature":"e71ed946521d1272a760647b0990091f837fa2d56265..."
+}
+```
+b) Send stake transaction using graft-wallet-cli utility:
+```
+stake_transfer <SUPERNODE_WALLET_PULIC_ADDRESS> <STAKE_AMOUNT> <LOCK_BLOCKS_COUNT> <SUPERNODE_PUBLIC_ID_KEY> <SUPERNODE_SIGNATURE>
+```
+where:
+* _SUPERNODE_WALLET_PULIC_ADDRESS_ is a wallet_public_address from /dapi/v2.0/cryptonode/getwalletaddress response;
+* STAKE_AMOUNT is a stake amount; any amount may be sent, but transaction will be accepted as a stake transaction only if STAKE_AMOUNT is not less than 50000 GRFT;
+* _LOCK_BLOCKS_COUNT_ is a number of blocks for transaction to be locked;
+* _SUPERNODE_PUBLIC_ID_KEY_ is a id_key from /dapi/v2.0/cryptonode/getwalletaddress response;
+* _SUPERNODE_SIGNATURE_ is a signature from /dapi/v2.0/cryptonode/getwalletaddress response.
+
+7) Once you received coins and coins are unlocked - the supernode is ready to be used  
+
 
 ## Graft Clients (Point-of-Sale and Wallet) Configuration
 1. Upload Graft Clients:
@@ -301,35 +344,6 @@ To get more information about options of Graft CLI you can run it with `--help` 
 ./<path to GraftNetwork install directory>/graft-wallet-cli --help
 ```
 To get information about actions which are available for your wallet in the Graft CLI, enter help command when opening your Graft wallet in the Graft CLI.
-
-## Sending stake transaction
-
-To send stake to your wallet via Graft CLI you need to do the following steps:
-
-1. Receive supernode public identifier key, supernode public wallet address and signature from the supernode:
-```
-curl --request GET http://<SUPERNODE_HOST>:<SUPERNODE_PORT>/dapi/v2.0/cryptonode/getwalletaddress
-```
-2. The result should look like the following output:
-```
-{
-"testnet":true,
-"wallet_public_address":"FAyaNgWCqSaBBDyXrksJwVZQxGwQ35gaZViPdsvvRt5MZ52vsUQ17QaV4f41r3WbvMP9TbW5eVAVPdhvshMX6dEpHj9SwZ1",
-"id_key":"4bdb642dfe398ceb9e78adf95f77bab2e4ad3452d5c08a14481ec1786a01398b",
-"signature":"e71ed946521d1272a760647b0990091f837fa2d56265020292ed9b7c1fcacb0d3e2c9eb3b6564fc00df2b5f3fa717fcf87d53a271a3ced9a451469f28b463307"
-}
-```
-3. Send stake transaction using graft-wallet-cli utility:
-```
-stake_transfer <SUPERNODE_WALLET_PULIC_ADDRESS> <STAKE_AMOUNT> <LOCK_BLOCKS_COUNT> <SUPERNODE_PUBLIC_ID_KEY> <SUPERNODE_SIGNATURE>
-```
-where:
-
-*  _SUPERNODE_WALLET_PULIC_ADDRESS_ is a wallet_public_address from /dapi/v2.0/cryptonode/getwalletaddress response
-*  _STAKE_AMOUNT_ is a stake amount; any amount may be sent, but transaction will be accepted as a stake transaction only if STAKE_AMOUNT is not less than 50000 GRFT;
-*  _LOCK_BLOCKS_COUNT_ is a number of blocks for transaction to be locked;
-*  _SUPERNODE_PUBLIC_ID_KEY_ is a id_key from /dapi/v2.0/cryptonode/getwalletaddress response;
-*  _SUPERNODE_SIGNATURE_ is a signature from /dapi/v2.0/cryptonode/getwalletaddress response.
 
 
 # Appendix 3. Reporting Bugs, Suggestions, and Information Requests
