@@ -28,8 +28,13 @@ wget http://graftmainnet.s3.us-east-2.amazonaws.com/rta-devnet-0719/lmdb.tar.gz
 
 4. Unpack it to `$HOME/graft/rta-beta0719/node_data/testnet/lmdb`
 
-5. Copy binaries  `$BUILDDIR/supernode`, `$BUILDDIR/config.ini`, `$BUILDDIR/rta-pos-cli`, `$BUILDDIR/rta-wallet-cli`, `$BUILDDIR/BUILD/bin/*` to `$HOME/graft/rta-beta0719`
+5. Copy binaries  `$BUILDDIR/supernode`, `$BUILDDIR/config.ini`, `$BUILDDIR/rta-pos-cli`, `$BUILDDIR/rta-wallet-cli`, `$BUILDDIR/BUILD/bin/*` to `$HOME/graft/rta-beta0719` .
+
 Copy directory `$BUILDDIR/graftlets` to `$HOME/graft/rta-beta0719`
+
+or
+
+download binaries: http://graftmainnet.s3.us-east-2.amazonaws.com/rta-beta0719.tar.gz   
 
 6. Use following config file to run graftnoded: https://github.com/graft-project/graft-ng/blob/develop-rta0719/data/rta-devnet-0719/graft.conf  - copy it to `$HOME/graft/rta-beta0719/node_data/testnet`.  
 We also prepared the script to run cryptonode: https://github.com/graft-project/graft-ng/blob/develop-rta0719/data/rta-devnet-0719/start_node_rta.sh . Copy it to `$HOME/graft/rta-beta0719/` and run;  Make sure your graftnoded synced with this network: http://54.88.179.186:8081/
