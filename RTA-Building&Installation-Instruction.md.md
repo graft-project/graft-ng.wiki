@@ -12,11 +12,12 @@ Release includes the reference CLI apps (POS and wallet) to test the flow
 - Disqualification transactions implementation not merged yet
 - Jump-list communications implementation not merged yet
 - RTA validation on cryptonode is shortcut temporarily
+- Transaction rejection by POS is not implemented yet
 
 ## Building and installation
 1. Follow the instructions on how to build supernode in https://github.com/graft-project/graft-ng/wiki/Supernode-Install-&-Usage-Instruction, using _**develop-rta0719**_ branch
 
-> NOTE: we provide prebuilt Ubuntu 18.04 x64 binaries: http://graftmainnet.s3.us-east-2.amazonaws.com/rta-beta0719.tar.gz   
+> NOTE: you can use prebuilt Ubuntu 18.04 x64 binaries: http://graftmainnet.s3.us-east-2.amazonaws.com/rta-beta0719.tar.gz   
 
 2. Create directory e.g. `$HOME/graft/rta-beta0719`
 ```ruby
