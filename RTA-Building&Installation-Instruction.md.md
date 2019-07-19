@@ -6,7 +6,7 @@
 
 RTA implements the RTA transaction validation flow as described in: https://github.com/graft-project/DesignDocuments/blob/develop/RFCs/%5BRFC-003-RTVF%5D-RTA-Transaction-Validation-Flow.md
 
-Release includes the reference CLI apps (POS and wallet) to test the flow
+Release includes the reference CLI apps (POS and wallet) to test the flow.
 
 ## Known issues:
 - Disqualification transactions implementation not merged yet
@@ -47,9 +47,9 @@ We also prepared the script to run cryptonode: https://github.com/graft-project/
 
 9. Setup supernode using manual: https://github.com/graft-project/graft-ng/wiki/Supernode-Install-&-Usage-Instruction#graft-supernode-configuration
 
-10.[_optional_] Send stake amount to supernode's wallet.
+10.[_optional_] Send stake amount to supernode's wallet
 
-11. Send some amount to the Wallet's wallet.
+11. Send some amount to the Wallet's wallet
 
 ## Running and testing
 
