@@ -1,13 +1,13 @@
 # Table of Contents
 * [Requirements](#requirements)
-* [Default RTA Configuration](#default-alpha-rta-configuration)
+* [Default RTA Configuration](#default-rta-configuration)
     * [Ports](#ports)
     * [DNS](#dns)
 * [Installation](#installation)
     * [Environment Preparation](#environment-preparation)
     * [Build Graft Supernode](#build-graft-supernode)
     * [Build Graft Node](#build-graft-node)
-* [Configuration of RTA Environment](#configuration-of-alpha-rta-environment)
+* [Configuration of Environment](#configuration-of-rta-environment)
     * [Graft Node Configuration](#graft-node-configuration)
     * [Graft Supernode Configuration](#graft-supernode-configuration)
     * [Graft Clients (Point-of-Sale and Wallet) Configuration](#graft-clients-point-of-sale-and-wallet-configuration)
@@ -253,12 +253,12 @@ where:
 ## Graft Clients (Point-of-Sale and Wallet) Configuration
 1. Upload Graft Clients:
  * iOS Clients:
-Check if you have access to iPhone clients for Alpha RTA Testnet. For this check your email if you got notification from TestFlight with Redeem Code or open TestFlight application and check if GRAFT Mobile Point of Sale version 1.13.x and GRAFT CryptoPay Wallet version 1.13.x is available for you.
+Check if you have access to iPhone clients for RTA Testnet. For this check your email if you got notification from TestFlight with Redeem Code or open TestFlight application and check if GRAFT Mobile Point of Sale version 1.13.x and GRAFT CryptoPay Wallet version 1.13.x is available for you.
  * macOS Clients:
 Download macOS packages for desktop clients (**Graft Point-of-Sale** and **Graft Wallet**): https://github.com/graft-project/GraftMobile/releases/latest.
 2. Configure Graft Account
  * Open Graft Point-of-Sale or Graft Wallet application.
- * Select **Alpha RTA Testnet** and press **Confirm**.
+ * Select **RTA Testnet** and press **Confirm**.
  * If you want to change service settings, for example, connect to your supernode, press the **Settings** button. How to configure custom service settings see 3.
  * If you want to create a new account, enter the password, confirm it and press **Create New Wallet**. Then copy mnemonic phrase and press **I saved it!**.
  * Also, you can restore your existing wallet (from Public RTA Testnet). For this, press **Restore/Import Wallet**. Then enter or paste mnemonic phrase, enter and confirm the password, and press **Restore**.
@@ -349,7 +349,7 @@ To collect additional information about the issue:
 1. Run graftnode and supernode with detailed logging:
  * Run graftnode with option --log-level 3
  * Run supernode with option --log-level 2
-2. Use Alpha RTA seed nodes:
+2. Use RTA seed nodes:
  * Connect to specific supernode (only HTTP) to localize issue:
 ```
 	18.214.197.224:28690
