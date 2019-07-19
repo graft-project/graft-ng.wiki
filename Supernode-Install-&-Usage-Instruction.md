@@ -1,13 +1,13 @@
 # Table of Contents
 * [Requirements](#requirements)
-* [Default Alpha RTA Configuration](#default-alpha-rta-configuration)
+* [Default RTA Configuration](#default-alpha-rta-configuration)
     * [Ports](#ports)
     * [DNS](#dns)
 * [Installation](#installation)
     * [Environment Preparation](#environment-preparation)
     * [Build Graft Supernode](#build-graft-supernode)
     * [Build Graft Node](#build-graft-node)
-* [Configuration of Alpha RTA Environment](#configuration-of-alpha-rta-environment)
+* [Configuration of RTA Environment](#configuration-of-alpha-rta-environment)
     * [Graft Node Configuration](#graft-node-configuration)
     * [Graft Supernode Configuration](#graft-supernode-configuration)
     * [Graft Clients (Point-of-Sale and Wallet) Configuration](#graft-clients-point-of-sale-and-wallet-configuration)
@@ -29,7 +29,7 @@
 
 **Note**: In order to GraftNode (also called the cryptonode) work properly 28680 (P2P) port should be opened for incoming and outgoing traffic. If you are using other ports, please, make sure that you are open P2P port of the cryptonode.
 
-# Default Alpha RTA Configuration
+# Default RTA Configuration
 
 ## Ports
 **28600** - load balancer http port.
@@ -171,7 +171,7 @@ make -j2 release-syslog-static
 6. Wait until compilation finished (Approximate 21 minutes using AWS T2 Medium).
 7. Find Graft Node executable (graftnoded) and Graft CLI Wallet in the `<your GraftNetwork path>/GraftNetwork/build/release/bin`.
 
-# Configuration of Alpha RTA Environment
+# Configuration of RTA Environment
 ## Graft Node Configuration
 1. Run Graft Network daemon from <path to graftnoded> using following commands:
  * With console output: 
@@ -193,7 +193,7 @@ Additional options:
 ```
 2. Wait for blockchain synchronization.
 
-**Note**: Please don’t run Alpha RTA Testnet on the same server as public testnet.
+**Note**: Please don’t run RTA Testnet on the same server as public testnet.
 
 ## Graft Supernode Configuration
 
