@@ -70,9 +70,9 @@ git clone --recursive https://github.com/graft-project/graft-ng.git
 ```
 cd graft-ng
 ```
-3. Switch to `alpha5` branch:
+3. Switch to `develop-rta0719` branch:
 ```
-git checkout alpha5
+git checkout develop-rta0719
 ```
 4. Update submodules:
 ```
@@ -85,13 +85,8 @@ sudo apt-get -y install build-essential cmake \
               pkg-config libboost-all-dev \
               libssl-dev libunwind8-dev \
               liblzma-dev libldns-dev \
-              libexpat1-dev doxygen graphviz
+              libexpat1-dev doxygen graphviz libzmq3-dev libpgm-dev libnorm-dev	libsodium-dev
 ```
-  * **Option B** -  Execute  “install_dependencies.sh” script https://github.com/graft-project/GraftNetwork/blob/master/install_dependencies.sh
-```
-./install_dependencies.sh
-```
-You can find it in the supernode by path `<supernode_project_path>/graft-ng/modules/cryptonode/`.
 
 6. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/alpha4#dependencies
 ```
