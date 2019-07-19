@@ -7,7 +7,7 @@
 
     * [[Design] Authorization Sample Selection Algorithm](https://github.com/graft-project/graft-ng/wiki/%5BDesign%5D-Authorization-Sample-Selection-Algorithm)
 
-* **Instructions**
+* **[Instructions](https://github.com/graft-project/graft-ng/wiki/Instructions)**
     * [Supernode Install & Usage Instruction](https://github.com/graft-project/graft-ng/wiki/Supernode-Install-&-Usage-Instruction)
     * [RTA Building&Installation Instruction](https://github.com/graft-project/graft-ng/wiki/RTA-Building&Installation-Instruction.md)
 
