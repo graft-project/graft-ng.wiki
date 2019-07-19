@@ -85,10 +85,11 @@ sudo apt-get -y install build-essential cmake \
               pkg-config libboost-all-dev \
               libssl-dev libunwind8-dev \
               liblzma-dev libldns-dev \
-              libexpat1-dev doxygen graphviz libzmq3-dev libpgm-dev libnorm-dev	libsodium-dev
+              libexpat1-dev doxygen graphviz \
+              libzmq3-dev libpgm-dev libnorm-dev libsodium-dev
 ```
 
-6. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/alpha4#dependencies
+6. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/develop-rta0719#dependencies
 ```
 sudo apt-get -y install build-essential cmake \
                   pkg-config libboost-all-dev \
@@ -136,9 +137,9 @@ git clone https://github.com/graft-project/GraftNetwork.git
 ```
 cd GraftNetwork
 ```
-3. Switch to rta-alpha5 branch:
+3. Switch to develop-rta0719 branch:
 ```
-git checkout rta-alpha5
+git checkout develop-rta0719
 ```
 4. Install dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
  * **Option A** - use following command line:
