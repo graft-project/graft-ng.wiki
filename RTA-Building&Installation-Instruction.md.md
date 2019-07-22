@@ -16,7 +16,7 @@ Release includes the reference CLI apps (POS and wallet) to test the flow.
 
 ## Building and installation
 
-> <span style="color:red"> NOTE: you can use prebuilt Ubuntu 18.04 x64 binaries: http://graftmainnet.s3.us-east-2.amazonaws.com/rta-beta0719.tar.gz  </span>
+>  NOTE: you can use prebuilt Ubuntu 18.04 x64 binaries: http://graftmainnet.s3.us-east-2.amazonaws.com/rta-devnet-0719/rta_beta20190722_1.tar.gz 
 
 1. Follow the instructions on how to build supernode in https://github.com/graft-project/graft-ng/wiki/Supernode-Install-&-Usage-Instruction, using _**develop-rta0719**_ branch
 
