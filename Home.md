@@ -9,7 +9,7 @@
 
 * **[Instructions](https://github.com/graft-project/graft-ng/wiki/Instructions)**
     * [Supernode Install & Usage Instructions](https://github.com/graft-project/graft-ng/wiki/Supernode-Install-&-Usage-Instruction)
-    * [RTA Build and Installation Instructions](https://github.com/graft-project/graft-ng/wiki/RTA-Build-and-Install-Instructions.md)
+    * [RTA Build and Installation Instructions](https://github.com/graft-project/graft-ng/wiki/RTA-Build-and-Installation-Instruction)
 
 ***
 
