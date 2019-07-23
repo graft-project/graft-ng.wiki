@@ -1,3 +1,3 @@
 - [Supernode Install & Usage Instruction](https://github.com/graft-project/graft-ng/wiki/Supernode-Install-&-Usage-Instruction)
 
-- [RTA Building&Installation Instruction](https://github.com/graft-project/graft-ng/wiki/RTA-Building&Installation-Instruction.md)
+- [RTA Build and Installation Instruction](https://github.com/graft-project/graft-ng/wiki/RTA-Build-and-Installation-Instruction)
