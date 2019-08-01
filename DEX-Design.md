@@ -60,10 +60,10 @@ At this stage trust is implied between client and their exchange broker.  In the
 9. Settlement
    - Client 1 requests refund of collateral after n confirmations have passed, or
    - Client 1 requests collateral forward if they haven’t received the funds on alt chain and requests to return a refund of his collateral
-   - EB 1 creates tx and coordinates with SN’s for validation and signing
+     - EB 1 creates tx and coordinates with SN’s for validation and signing
    - Client 2 requests refund of collateral after n confirmations have passed, or
    - Client 2 requests collateral forward if they haven’t received the funds on alt chain
-   - EB2 creates tx and coordinates with SN’s for validation and signing
+     - EB2 creates tx and coordinates with SN’s for validation and signing
 
 
 ## Sample Selection:
