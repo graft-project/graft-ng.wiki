@@ -8,6 +8,7 @@ At this stage trust is implied between client and their exchange broker.  In the
 
 ## Client UI
 
+![2019-08-01_13-26-06](https://user-images.githubusercontent.com/45132833/62286965-86ecbd00-b461-11e9-89ac-d423254cd66c.jpg)
 
 
 ## Client
@@ -32,6 +33,8 @@ At this stage trust is implied between client and their exchange broker.  In the
 
 
 ## Workflow:
+
+![2019-08-01_13-30-12](https://user-images.githubusercontent.com/45132833/62286966-86ecbd00-b461-11e9-95ee-f44006a1411a.jpg)
 
 1. Client 1 creates a new trade proposal and sends to the exchange broker (EB1) it’s connected to:
    - Parameters: buy or sell, pair, limit or market price, “good for” time, whether partial is ok, priority, valid to,  # of confirmations required
