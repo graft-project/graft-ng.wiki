@@ -6,6 +6,8 @@
     * [[RFC-003-RTVF]-RTA-Transaction-Validation-Flow](https://github.com/graft-project/graft-ng/wiki/%5BRFC-003-RTVF%5D-RTA-Transaction-Validation-Flow)
 
     * [[Design] Authorization Sample Selection Algorithm](https://github.com/graft-project/graft-ng/wiki/%5BDesign%5D-Authorization-Sample-Selection-Algorithm)
+    
+    * DEX Design
 
 * **[Instructions](https://github.com/graft-project/graft-ng/wiki/Instructions)**
     * [Supernode Install & Usage Instructions](https://github.com/graft-project/graft-ng/wiki/Supernode-Install-&-Usage-Instruction)
