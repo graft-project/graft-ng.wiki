@@ -7,7 +7,7 @@
 
     * [[Design] Authorization Sample Selection Algorithm](https://github.com/graft-project/graft-ng/wiki/%5BDesign%5D-Authorization-Sample-Selection-Algorithm)
     
-    * DEX Design
+    * [DEX Design](https://github.com/graft-project/graft-ng/wiki/DEX-Design)
 
 * **[Instructions](https://github.com/graft-project/graft-ng/wiki/Instructions)**
     * [Supernode Install & Usage Instructions](https://github.com/graft-project/graft-ng/wiki/Supernode-Install-&-Usage-Instruction)
