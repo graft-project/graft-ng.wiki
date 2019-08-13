@@ -70,9 +70,9 @@ git clone --recursive https://github.com/graft-project/graft-ng.git
 ```
 cd graft-ng
 ```
-3. Switch to `develop-rta0719` branch:
+3. Switch to `develop` branch:
 ```
-git checkout develop-rta0719
+git checkout develop
 ```
 4. Update submodules:
 ```
@@ -89,7 +89,7 @@ sudo apt-get -y install build-essential cmake \
               libzmq3-dev libpgm-dev libnorm-dev libsodium-dev
 ```
 
-6. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/develop-rta0719#dependencies
+6. Install supernode dependencies from the list https://github.com/graft-project/graft-ng/tree/develop#dependencies
 ```
 sudo apt-get -y install build-essential cmake \
                   pkg-config libboost-all-dev \
@@ -137,9 +137,9 @@ git clone https://github.com/graft-project/GraftNetwork.git
 ```
 cd GraftNetwork
 ```
-3. Switch to develop-rta0719 branch:
+3. Switch to develop branch:
 ```
-git checkout develop-rta0719
+git checkout develop
 ```
 4. Install dependencies from the list https://github.com/graft-project/GraftNetwork#dependencies
  * **Option A** - use following command line:
