@@ -35,8 +35,8 @@ wget http://graftmainnet.s3.us-east-2.amazonaws.com/rta-devnet-0819/lmdb.tar.gz
  Copy directory `$BUILDDIR/graftlets` to `$HOME/graft/rta-beta0819`
 
  
-6. Use following config file to run graftnoded: https://github.com/graft-project/graft-ng/blob/develop-rta0719/data/rta-devnet-0819/graft.conf  - copy it to `$HOME/graft/rta-beta0819/node_data/testnet`.  
-We also prepared the script to run cryptonode: https://github.com/graft-project/graft-ng/blob/develop-rta0719/data/rta-devnet-0819/start_node_rta.sh . Copy it to `$HOME/graft/rta-beta0819/` and run;  Make sure your graftnoded synced with this network: http://54.88.179.186:8081/
+6. Use following config file to run graftnoded: https://github.com/graft-project/graft-ng/blob/develop/data/rta-devnet-0719/graft.conf  - copy it to `$HOME/graft/rta-beta0819/node_data/testnet`.  
+We also prepared the script to run cryptonode: https://github.com/graft-project/graft-ng/blob/develop/data/rta-devnet-0719/start_node_rta.sh . Copy it to `$HOME/graft/rta-beta0819/` and run;  Make sure your graftnoded synced with this network: http://54.88.179.186:8081/
 
 7. Create wallet and request funds by contacting admins in the main TG group. 
 
