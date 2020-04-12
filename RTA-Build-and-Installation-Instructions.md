@@ -61,7 +61,7 @@ Make sure you see your supernode in the output
 
 2. Copy helper [script](https://github.com/graft-project/graft-ng/blob/develop/src/apps/test_runner.py) to the directory where you copied binaries (`$BINDIR`), make sure it executable (`chmod a+x test_runner.py`). Use this script to automate `rta-wallet-cli` and `rta-pos-cli` apps:
 ```ruby
-./test_runner.py --wallet-path <path_to_your_clients_wallet> --pos-wallet <pos_wallet_address> [--period XX]
+./test_runner.py --wallet-path <path_to_your_clients_wallet> --pos-wallet <pos_wallet_address> [[--period XX] [--supernode-address=<your_supernode_address>] [--cryptonode-address=<your_cryptonode_address>]]]
 ```
 `period` defines repeat interval in seconds, 120 seconds by default. Script will run both `rta-wallet-cli` and `rta-pos-cli` apps in parallel so they process rta transaction. Sale amount is 12.345 GRFT. It will be possible to specify sale amount in next versions.
 
