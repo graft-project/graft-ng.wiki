@@ -2,7 +2,6 @@
 * [Requirements](#requirements)
 * [Default RTA Configuration](#default-rta-configuration)
     * [Ports](#ports)
-    * [DNS](#dns)
 * [Installation](#installation)
     * [Environment Preparation](#environment-preparation)
     * [Build Graft Supernode](#build-graft-supernode)
