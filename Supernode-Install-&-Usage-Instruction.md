@@ -32,21 +32,14 @@
 # Default RTA Configuration
 
 ## Ports
-**28600** - load balancer http port.
 
-**28643** - load balancer https port.
+**28880** - p2p node port.
 
-**28680** - p2p node port.
-
-**28681** - rpc node port.
+**28881** - rpc node port.
 
 **28690** - rpc supernode port.
 
 **8081** - block explorer port.
-
-## DNS
-
-**testnet-dev-seed.graft.network** - wallet proxy supernode load balancer DNS.
 
 # Installation
 
@@ -185,16 +178,15 @@ make -j2 release-syslog-static
 ```
 Additional options:
 ```
-    --testnet-data-dir - specify testnet data directory.
-    --testnet-p2p-bind-port <port> - specify custom testnet p2p binding port. For example, 28680.
-    --testnet-rpc-bind-port <port> - specify custom testnet rpc binding port. For example, 28681.
+    --data-dir - specify testnet data directory.
+    --p2p-bind-port <port> - specify custom testnet p2p binding port. For example, 28680.
+    --rpc-bind-port <port> - specify custom testnet rpc binding port. For example, 28681.
     --rpc-bind-ip <ip> - specify ip to bind rpc server. For example, 0.0.0.0 for external binding.
     --confirm-external-bind - confirm rpc-bind-ip value is not a loopback (local) IP.
     --help - display help message with all supported commands.
 ```
 2. Wait for blockchain synchronization.
 
-**Note**: Please don’t run RTA Testnet on the same server as public testnet.
 
 ## Graft Supernode Configuration
 
@@ -349,12 +341,3 @@ To collect additional information about the issue:
 1. Run graftnode and supernode with detailed logging:
  * Run graftnode with option --log-level 3
  * Run supernode with option --log-level 2
-2. Use RTA seed nodes:
- * Connect to specific supernode (only HTTP) to localize issue:
-```
-	18.214.197.224:28690
-	18.214.197.50:28690
-	35.169.179.171:28690
-	34.192.115.160:28690
-```
-* Specify this supernode in the description of the issue.
