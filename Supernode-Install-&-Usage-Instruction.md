@@ -189,7 +189,7 @@ Additional options:
 
 ## Graft Supernode Configuration
 
-1. [**NOTE: Only for new setup**] in case you running from scratch, please [create new wallet with graft-wallet-cli](#Creating-a-wallet-and-connecting-to-the-local-testnet-node) and deposit stake amount ( > 50000 GRFT) to this wallet. In case you don't have  a test coins - please request stake amount for your supernode by sending email to alpha@graft.network with your wallet address - we will load up your stake wallet with testnet coins.
+1. [**NOTE: Only for new setup**] in case you running from scratch, please [create new wallet with graft-wallet-cli](#Creating-a-wallet-and-connecting-to-the-local-testnet-node) and deposit stake amount ( > 50000 GRFT) to this wallet. In case you don't have  a test coins - please request stake amount for your supernode in the https://t.me/rtatestnet group - we will load up your stake wallet with testnet coins.
 
 **IMPORTANT NOTE:** [known bug workaround] graftnoded should be started at the moment when new wallet being generating. Otherwise you will need to “fix” the wallet by invoking command within wallet console:
 ```
